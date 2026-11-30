@@ -114,6 +114,14 @@ $social_links = [
 		</div>
 	</div>
 
+	<?php
+	// Buck's own footer contact form ("Skyline Form 3 Smaller - BT"), kept in Code Snippets #20 so the
+	// client can edit it in wp-admin without a theme deploy. No third-party form embeds here.
+	?>
+	<div class="site-footer__form">
+		<?php echo do_shortcode( '[code_snippet id=20]' ); ?>
+	</div>
+
 	<div class="site-footer__copyright">
 		&copy; <?php echo esc_html( $year ); ?> Skyline Cruises. All rights reserved. | Proudly serving New York since 1993 | <a href="/privacy-policy/">Privacy Policy</a> | <a href="/cookie-policy/">Cookie Policy</a>
 	</div>
