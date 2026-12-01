@@ -9,7 +9,8 @@
  * home.php), so this is the single edit point for the newsletter form sitewide.
  *
  * 2026-12-01: GHL embed replaced with Buck's custom newsletter form (Code Snippets #21, his Apps
- * Script), so the client can edit it in wp-admin without a theme deploy. Skipped on
+ * Script), so the client can edit it in wp-admin without a theme deploy. Styled by Code Snippets
+ * #22 (his markup ships un-styled), so styling also changes without a deploy. Skipped on
  * /newsletter-sign-up-form/, which already shows the same form in its content: a second copy
  * would reuse the same element IDs and only the first would be wired to the script.
  */
