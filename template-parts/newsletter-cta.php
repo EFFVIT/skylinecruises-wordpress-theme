@@ -7,7 +7,15 @@
  * real GHL newsletter form (assets/js/ghl-form-embed.js — params-before-mount, form_embed.js
  * required). This template part is injected on every page (page.php/single.php/index.php/
  * home.php), so this is the single edit point for the newsletter form sitewide.
+ *
+ * 2026-12-01: GHL embed replaced with Buck's custom newsletter form (Code Snippets #21, his Apps
+ * Script), so the client can edit it in wp-admin without a theme deploy. Skipped on
+ * /newsletter-sign-up-form/, which already shows the same form in its content: a second copy
+ * would reuse the same element IDs and only the first would be wired to the script.
  */
+if ( is_page( 'newsletter-sign-up-form' ) ) {
+	return;
+}
 $bg_image = get_template_directory_uri() . '/assets/images/newsletter-bg.jpg'; // TODO: swap in the real photo
 ?>
 <section class="newsletter-section">
@@ -15,7 +23,7 @@ $bg_image = get_template_directory_uri() . '/assets/images/newsletter-bg.jpg'; /
 		<div class="newsletter-card__inner">
 			<h2>Sign Up For <em>Our Newsletter</em></h2>
 			<p>Get exclusive offers, event tips, and the latest news from the deck</p>
-			<div class="ghl-form-embed newsletter-form" data-ghl-form-id="mIDvPYGXwOFDNhOfLEGO" data-ghl-form-name="Website Newsletter" style="min-height:80px"></div>
+			<?php echo do_shortcode( '[code_snippet id=21]' ); ?>
 		</div>
 	</div>
 </section>

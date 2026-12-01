@@ -566,6 +566,10 @@
   .newsletter-form .btn-gold {
     width: 100%;
   }
+  #skylineSiteForm1 > div:not(#site-f1-msg),
+  #site-f1-btn {
+    flex-basis: 100%;
+  }
 
   /* ===== site-footer ===== */
   .site-footer__columns {

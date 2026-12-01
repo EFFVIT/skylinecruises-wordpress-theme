@@ -2787,6 +2787,81 @@ body.gallery-lightbox-open {
   color: #000000;
 }
 
+/* Buck's custom newsletter form (Code Snippets #21, ships un-styled): newsletter card and
+   /newsletter-sign-up-form/. Styled from here so his markup/script stays exactly as he sent it. */
+#skylineSiteForm1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+  width: 960px;
+  max-width: 100%;
+  margin-inline: auto;
+  text-align: left;
+}
+
+#skylineSiteForm1 > div:not(#site-f1-msg) {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#skylineSiteForm1 label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.newsletter-card #skylineSiteForm1 label {
+  color: var(--color-white);
+}
+
+#skylineSiteForm1 input {
+  height: 56px;
+  border-radius: 9999px;
+  border: 1px solid rgba(11, 44, 77, 0.2);
+  padding: 0 24px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: rgba(17, 24, 39, 0.9);
+}
+
+.newsletter-card #skylineSiteForm1 input {
+  border: none;
+}
+
+#site-f1-btn {
+  height: 56px;
+  padding: 0 40px;
+  border: none;
+  border-radius: 9999px;
+  background: var(--color-gold);
+  color: #000000;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#site-f1-btn:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+#site-f1-msg {
+  flex-basis: 100%;
+  text-align: center;
+}
+
+#site-f1-msg:empty {
+  display: none;
+}
+
+.newsletter-card #site-f1-msg {
+  color: var(--color-white);
+}
+
 /* ===== site search (searchform.php) — 404.php and search.php ===== */
 /* Same pill input + gold button as .newsletter-form, with a border so the white input reads
    on the page background instead of on the newsletter photo. */
