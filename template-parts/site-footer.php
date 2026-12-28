@@ -52,26 +52,30 @@ $social_links = [
 		</div>
 
 		<div class="site-footer__get-in-touch">
-			<h4>Get in Touch</h4>
-			<div class="site-footer__contact">
-				<div class="site-footer__contact-row">
-					<svg viewBox="0 0 24 24" fill="none" stroke="#252a32" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-					<span>(718) 446-1100</span>
+			<?php if ( is_active_sidebar( 'footer-contact' ) ) : ?>
+				<?php dynamic_sidebar( 'footer-contact' ); ?>
+			<?php else : ?>
+				<h4>Get in Touch</h4>
+				<div class="site-footer__contact">
+					<div class="site-footer__contact-row">
+						<svg viewBox="0 0 24 24" fill="none" stroke="#252a32" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+						<span>(718) 446-1100</span>
+					</div>
+					<div class="site-footer__contact-row">
+						<svg viewBox="0 0 24 24" fill="none" stroke="#252a32" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+						<span>info@skylinecruises.com</span>
+					</div>
+					<div class="site-footer__contact-row">
+						<svg viewBox="0 0 24 24" fill="none" stroke="#252a32" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+						<span><strong>1 World's Fair Marina</strong><br />Flushing, NY 11368</span>
+					</div>
 				</div>
-				<div class="site-footer__contact-row">
-					<svg viewBox="0 0 24 24" fill="none" stroke="#252a32" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
-					<span>info@skylinecruises.com</span>
+				<div class="site-footer__social">
+					<?php foreach ( $social_links as $social ) : ?>
+						<a href="<?php echo esc_url( $social['href'] ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( $social['label'] ); ?>"><?php echo skyline_social_icon( $social['icon'] ); ?></a>
+					<?php endforeach; ?>
 				</div>
-				<div class="site-footer__contact-row">
-					<svg viewBox="0 0 24 24" fill="none" stroke="#252a32" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-					<span><strong>1 World's Fair Marina</strong><br />Flushing, NY 11368</span>
-				</div>
-			</div>
-			<div class="site-footer__social">
-				<?php foreach ( $social_links as $social ) : ?>
-					<a href="<?php echo esc_url( $social['href'] ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( $social['label'] ); ?>"><?php echo skyline_social_icon( $social['icon'] ); ?></a>
-				<?php endforeach; ?>
-			</div>
+			<?php endif; ?>
 		</div>
 
 		<div class="site-footer__divider" aria-hidden="true"></div>
@@ -134,7 +138,11 @@ $social_links = [
 	</nav>
 
 	<div class="site-footer__copyright">
-		&copy; <?php echo esc_html( $year ); ?> Skyline Cruises. All rights reserved. | Proudly serving New York since 1993
+		<?php if ( is_active_sidebar( 'footer-copyright' ) ) : ?>
+			<?php dynamic_sidebar( 'footer-copyright' ); ?>
+		<?php else : ?>
+			&copy; <?php echo esc_html( $year ); ?> Skyline Cruises. All rights reserved. | Proudly serving New York since 1993
+		<?php endif; ?>
 	</div>
 	</div><!-- /.site-footer__inner -->
 </footer>

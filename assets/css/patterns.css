@@ -3057,6 +3057,14 @@ body.gallery-lightbox-open {
   color: var(--color-body-gray);
 }
 
+/* When these come from widgets (Appearance > Widgets) the text arrives wrapped in <p>, which
+   tokens.css sets to 16px/26px; keep the 14px footer-bar size instead. */
+.site-footer__copyright p,
+.site-footer__legal p {
+  font-size: inherit;
+  line-height: inherit;
+}
+
 @media (max-width: 1239px) {
   .site-footer__main {
     grid-template-columns: minmax(0, 1fr);

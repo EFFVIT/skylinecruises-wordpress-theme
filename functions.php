@@ -30,25 +30,36 @@ function skyline_asset_version( $relative_path ) {
  * areas instead. template-parts/site-footer.php falls back to today's hardcoded markup via
  * is_active_sidebar() until each area actually has a widget in it, so nothing changes visually
  * until someone edits Appearance > Widgets.
+ *
+ * 1k5mmqq0f28 (footer rearrange): contact info moved out of the brand block into its own "Get in
+ * Touch" column, so footer-brand is now logo + tagline only and footer-contact is new; the
+ * copyright line got its own area too (footer-copyright), so every footer text is editable here.
  */
 add_action( 'widgets_init', function () {
 	$areas = [
-		'footer-brand'      => 'Footer: Brand & Contact',
-		'footer-services'   => 'Footer: Our Services',
-		'footer-quicklinks' => 'Footer: Quick Links',
-		'footer-legal'      => 'Footer: Legal',
+		'footer-brand'      => [ 'Footer: Brand', 'Logo and the line under it (top left).' ],
+		'footer-contact'    => [ 'Footer: Get in Touch', 'Heading, phone, email, address and social icons (top, second column).' ],
+		'footer-services'   => [ 'Footer: Our Services', 'Heading + links (bottom left). A Navigation Menu widget is easiest.' ],
+		'footer-quicklinks' => [ 'Footer: Quick Links', 'Heading + links (bottom, second column). A Navigation Menu widget is easiest.' ],
+		'footer-legal'      => [ 'Footer: Legal', 'The centered row of legal links. Leave the widget title empty.' ],
+		'footer-copyright'  => [ 'Footer: Copyright', 'The line at the very bottom. Leave the widget title empty; [skyline_year] prints the current year.' ],
 	];
-	foreach ( $areas as $id => $name ) {
+	foreach ( $areas as $id => [ $name, $where ] ) {
 		register_sidebar( [
 			'id'            => $id,
 			'name'          => $name,
-			'description'   => 'Edit this footer column from Appearance > Widgets. Empty = falls back to the theme default.',
+			'description'   => $where . ' Empty = falls back to the theme default.',
 			'before_widget' => '',
 			'after_widget'  => '',
 			'before_title'  => '<h4>',
 			'after_title'   => '</h4>',
 		] );
 	}
+} );
+
+// [skyline_year] -> current year, so the copyright widget never needs a yearly edit.
+add_shortcode( 'skyline_year', function () {
+	return esc_html( wp_date( 'Y' ) );
 } );
 
 function skyline_enqueue_assets() {
