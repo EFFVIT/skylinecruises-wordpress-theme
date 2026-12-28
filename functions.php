@@ -43,6 +43,8 @@ add_action( 'widgets_init', function () {
 		'footer-quicklinks' => [ 'Footer: Quick Links', 'Heading + links (bottom, second column). A Navigation Menu widget is easiest.' ],
 		'footer-legal'      => [ 'Footer: Legal', 'The centered row of legal links. Leave the widget title empty.' ],
 		'footer-copyright'  => [ 'Footer: Copyright', 'The line at the very bottom. Leave the widget title empty; [skyline_year] prints the current year.' ],
+		// Not a footer column, but the same idea: the newsletter band above the footer on every page.
+		'newsletter'        => [ 'Newsletter (above footer)', 'Heading, text and the signup form ([code_snippet id=21]) on the photo band above the footer, on every page. Leave the widget title empty. Background photo: Appearance > Customize > Newsletter.' ],
 	];
 	foreach ( $areas as $id => [ $name, $where ] ) {
 		register_sidebar( [
@@ -55,6 +57,24 @@ add_action( 'widgets_init', function () {
 			'after_title'   => '</h4>',
 		] );
 	}
+} );
+
+// Newsletter band background photo, editable in Appearance > Customize > Newsletter. A widget can't
+// set a section background, so this one setting lives in the Customizer; empty = the theme photo.
+add_action( 'customize_register', function ( $wp_customize ) {
+	$wp_customize->add_section( 'skyline_newsletter', [
+		'title'       => 'Newsletter',
+		'description' => 'The photo band above the footer. Its heading, text and form are in Appearance > Widgets > Newsletter (above footer).',
+		'priority'    => 160,
+	] );
+	$wp_customize->add_setting( 'newsletter_bg_image', [
+		'default'           => '',
+		'sanitize_callback' => 'esc_url_raw',
+	] );
+	$wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'newsletter_bg_image', [
+		'label'   => 'Background photo',
+		'section' => 'skyline_newsletter',
+	] ) );
 } );
 
 // [skyline_year] -> current year, so the copyright widget never needs a yearly edit.
