@@ -619,6 +619,9 @@
     z-index: 100;
     display: block;
   }
+  /* The (now empty) desktop wrapper has to go too (1k5mmqq0f28): it stayed a 1400x72 invisible
+     box at top:86px of the fixed header, so it swallowed every tap in that band of the screen. */
+  .site-header__inner,
   .nav-pill,
   .header-right {
     display: none;
