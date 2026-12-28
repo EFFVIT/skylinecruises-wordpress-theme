@@ -148,19 +148,13 @@
     grid-template-columns: 1fr;
   }
 
-  /* site-footer — 4 fixed 1fr columns, NO breakpoint at all until this file. This is very likely
-     the single biggest contributor to the real bodyScrollWidth:787-vs-390-viewport horizontal
-     overflow measured at the end of the 2026-08-24 mobile-nav session — 4 columns of real nav
-     link lists (some genuinely long labels) squeezed to ~1/4 width each forces the grid track,
-     and therefore the whole page, wider than the viewport. Two steps: 2-col at tablet, 1-col at
-     phone (see the 600px block below) — a single jump straight to 1-col reads oddly wide/empty
-     on a mid-size tablet, confirmed against this theme's own general "collapse gradually" pattern
-     used everywhere else (sailing-from, why-skyline, etc. all go straight to 1-col at 900 though,
-     since those only have 2 columns to begin with — footer gets the extra step because it starts
-     from 4). */
+  /* site-footer — since 1k5mmqq0f28 the footer is already 2 columns (logo / Get in Touch over Our Services /
+     Quick Links) with the form below from 1239px, so this step only tightens the column gap and
+     sizes the right column to its content: with the 157px side margins still in force here, two
+     equal columns leave the email address ~5px wider than its column at 768px. */
   .site-footer__columns {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 32px 24px;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    column-gap: 24px;
   }
 
   /* occasion-checklist's 12-item checklist ("Perfect for Any Occasion") is ALSO an inline style
@@ -227,6 +221,19 @@
     top: -200px;
     /* 360px into-photo (matches the trimmed desktop value in patterns.css) + 200px pull-up. */
     height: 560px;
+  }
+}
+
+/* ===== 760px: footer only (1k5mmqq0f28) — between here and 600px the 157px side margins leave
+   too little room for the logo and Get in Touch side by side (the logo shrank to 82px at 640px),
+   so they stack as on phone: logo, then Get in Touch, each on its own full-width row. ===== */
+@media (max-width: 760px) {
+  .site-footer__brand,
+  .site-footer__get-in-touch {
+    grid-column: 1 / -1;
+  }
+  .site-footer__get-in-touch {
+    margin-top: 32px;
   }
 }
 
@@ -568,13 +575,17 @@
   }
 
   /* ===== site-footer ===== */
-  .site-footer__columns {
-    grid-template-columns: 1fr;
-    gap: 32px;
+  /* Logo / Get in Touch already stack from 760px (block above); Our Services and Quick Links stay
+     side by side, the form follows full width. Just the phone spacing here. */
+  .site-footer__divider {
+    margin: 32px 0;
   }
-  .site-footer__copyright {
+  .site-footer__legal {
     margin-top: 32px;
     padding-top: 24px;
+  }
+  .site-footer .site-footer__legal ul {
+    column-gap: 20px;
   }
 
   /* ===== Homepage-only sections ===== */

@@ -2859,10 +2859,32 @@ body.gallery-lightbox-open {
   padding-inline: var(--side-margin);
 }
 
+/* Footer layout per Nicole's approved mockup (1k5mmqq0f28): links block on the left, Buck's 420px
+   Contact Us form on the right starting level with the logo. The links block stretches to the
+   form's height and space-between pushes Our Services / Quick Links down to end near the form's
+   bottom, so the left side doesn't read as short. Below 1240px there isn't room for 420px of form
+   beside two link columns plus the 157px side margins, so the form drops below at full width. */
+.site-footer__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 72px;
+  align-items: stretch;
+}
+
 .site-footer__columns {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 48px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto auto;
+  align-content: space-between;
+  column-gap: 48px;
+}
+
+/* Thin line between the top row (logo / Get in Touch) and the bottom row (Our Services / Quick
+   Links). Its own grid item spanning both columns, so it stays one unbroken line across the gap. */
+.site-footer__divider {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--color-divider);
+  margin: 40px 0;
 }
 
 .site-footer__brand {
@@ -2872,22 +2894,30 @@ body.gallery-lightbox-open {
   gap: 24px;
 }
 
+.site-footer__brand img {
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+}
+
 .site-footer__brand p {
+  font-size: 18px;
+  line-height: 30px;
   color: var(--color-footer-text);
 }
 
 .site-footer__contact {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 20px;
 }
 
 .site-footer__contact-row {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 16px;
+  line-height: 24px;
   color: var(--color-footer-text);
 }
 
@@ -2895,13 +2925,13 @@ body.gallery-lightbox-open {
   width: 16px;
   height: 16px;
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .site-footer__social {
   display: flex;
   gap: 12px;
-  margin-top: 4px;
+  margin-top: 32px;
 }
 
 .site-footer__social a {
@@ -2936,7 +2966,7 @@ body.gallery-lightbox-open {
   letter-spacing: 0.35px;
   text-transform: uppercase;
   color: var(--color-navy);
-  margin-bottom: 32px;
+  margin-bottom: 20px;
 }
 
 .site-footer ul {
@@ -2945,27 +2975,93 @@ body.gallery-lightbox-open {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0;
 }
 
+/* 6px of padding top and bottom stands in for the old 12px list gap: same spacing on screen, but
+   each link is a ~36px tall tap target (tablets in landscape get this layout too). */
 .site-footer ul li a {
+  display: inline-block;
+  padding-block: 6px;
   font-size: 16px;
   line-height: 24px;
   color: var(--color-footer-text);
 }
 
+/* Buck's form markup (Code Snippets #20) carries inline max-width:620px + margin:12px auto, so
+   only !important can make it fill the column. Layout only; his fields and styles are untouched. */
 .site-footer__form {
-  margin-top: 48px;
+  min-width: 0;
 }
 
-.site-footer__copyright {
+.site-footer__form #skyline-f3-wrap-sm {
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+/* Budget "!" pop-up: Buck's inline style opens it 320px wide to the right of the icon, which runs
+   past the right edge of a 420px form (and the screen at narrow widths). Anchor it under the icon
+   instead, sized to the form, so it always opens inside the card. */
+.site-footer__form #site-f3-sm-tip-wrap {
+  position: static !important;
+}
+
+.site-footer__form div:has(> #site-f3-sm-tip-wrap) {
+  position: relative;
+}
+
+.site-footer__form #site-f3-sm-tip-popup {
+  left: 0 !important;
+  right: 0 !important;
+  top: calc(100% + 6px) !important;
+  width: auto !important;
+  max-width: none !important;
+}
+
+/* The "!" button is 18px (Buck's inline size); an invisible ::after grows its tap area to 34px
+   without changing how it looks. */
+.site-footer__form #site-f3-sm-tip-btn {
+  position: relative;
+}
+
+.site-footer__form #site-f3-sm-tip-btn::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.site-footer__legal {
   margin-top: 48px;
   padding-top: 33px;
   border-top: 1px solid var(--color-divider);
+}
+
+.site-footer .site-footer__legal ul {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 28px;
+}
+
+.site-footer .site-footer__legal ul li a {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-body-gray);
+}
+
+.site-footer__copyright {
+  margin-top: 20px;
   text-align: center;
   font-size: 14px;
   line-height: 20px;
   color: var(--color-body-gray);
+}
+
+@media (max-width: 1239px) {
+  .site-footer__main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
 }
 
 /* VMMG credit badge (template-parts/site-footer.php) relocates itself to the end of <footer> via
