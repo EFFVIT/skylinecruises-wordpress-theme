@@ -2850,7 +2850,7 @@ body.gallery-lightbox-open {
 .site-footer {
   width: 100%;
   background: var(--color-bg-light-blue);
-  padding: 80px 0 33px;
+  padding: 56px 0 24px;
 }
 
 .site-footer__inner {
@@ -2860,22 +2860,20 @@ body.gallery-lightbox-open {
 }
 
 /* Footer layout per Nicole's approved mockup (1k5mmqq0f28): links block on the left, Buck's 420px
-   Contact Us form on the right starting level with the logo. The links block stretches to the
-   form's height and space-between pushes Our Services / Quick Links down to end near the form's
-   bottom, so the left side doesn't read as short. Below 1240px there isn't room for 420px of form
-   beside two link columns plus the 157px side margins, so the form drops below at full width. */
+   Contact Us form on the right starting level with the logo. The links block keeps its natural
+   height (stretching it to the form opened a gap above the divider; Noman asked for a tighter
+   footer). Below 1240px there isn't room for 420px of form beside two link columns plus the 157px
+   side margins, so the form drops below at full width. */
 .site-footer__main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 420px;
   gap: 72px;
-  align-items: stretch;
+  align-items: start;
 }
 
 .site-footer__columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: auto auto auto;
-  align-content: space-between;
   column-gap: 48px;
 }
 
@@ -2884,14 +2882,14 @@ body.gallery-lightbox-open {
 .site-footer__divider {
   grid-column: 1 / -1;
   border-top: 1px solid var(--color-divider);
-  margin: 40px 0;
+  margin: 32px 0;
 }
 
 .site-footer__brand {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 24px;
+  gap: 16px;
 }
 
 .site-footer__brand img {
@@ -2909,7 +2907,7 @@ body.gallery-lightbox-open {
 .site-footer__contact {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14px;
 }
 
 .site-footer__contact-row {
@@ -2931,7 +2929,7 @@ body.gallery-lightbox-open {
 .site-footer__social {
   display: flex;
   gap: 12px;
-  margin-top: 32px;
+  margin-top: 20px;
 }
 
 .site-footer__social a {
@@ -3031,8 +3029,8 @@ body.gallery-lightbox-open {
 }
 
 .site-footer__legal {
-  margin-top: 48px;
-  padding-top: 33px;
+  margin-top: 40px;
+  padding-top: 24px;
   border-top: 1px solid var(--color-divider);
 }
 
@@ -3050,7 +3048,7 @@ body.gallery-lightbox-open {
 }
 
 .site-footer__copyright {
-  margin-top: 20px;
+  margin-top: 8px;
   text-align: center;
   font-size: 14px;
   line-height: 20px;
@@ -3068,7 +3066,7 @@ body.gallery-lightbox-open {
 @media (max-width: 1239px) {
   .site-footer__main {
     grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
+    gap: 40px;
   }
 }
 
@@ -3079,7 +3077,7 @@ body.gallery-lightbox-open {
    own `.vsc-wrap` (0,1,0) and `.vsc-wrap[data-p="footer"]` (0,2,0) rules regardless of load
    order, without editing that shared/verbatim component itself. */
 .site-footer .vsc-wrap[data-p] {
-  margin-top: 40px;
+  margin-top: 16px;
 }
 
 /* ===== page shell (page.php / index.php) ===== */

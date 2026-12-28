@@ -233,7 +233,7 @@
     grid-column: 1 / -1;
   }
   .site-footer__get-in-touch {
-    margin-top: 32px;
+    margin-top: 24px;
   }
 }
 
@@ -578,11 +578,11 @@
   /* Logo / Get in Touch already stack from 760px (block above); Our Services and Quick Links stay
      side by side, the form follows full width. Just the phone spacing here. */
   .site-footer__divider {
-    margin: 32px 0;
+    margin: 24px 0;
   }
   .site-footer__legal {
     margin-top: 32px;
-    padding-top: 24px;
+    padding-top: 20px;
   }
   .site-footer .site-footer__legal ul {
     column-gap: 20px;
