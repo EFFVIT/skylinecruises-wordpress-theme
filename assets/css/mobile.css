@@ -189,6 +189,11 @@
   .homepage-hero__ctas {
     grid-template-columns: 1fr;
   }
+  /* Hero stacks from 960px (block below); under the fixed 64px mobile bar the desktop 200px top
+     padding (sized for the floating desktop header) is just empty space. */
+  .homepage-hero {
+    padding-top: 120px;
+  }
 
   /* Bug (2) above was only ever fixed for .homepage-hero__ctas's buttons specifically -- real
      report (2026-09-09) on /about-skyline-cruises/, whose hero-prose-cta__cta buttons carry the
@@ -221,6 +226,28 @@
     top: -200px;
     /* 360px into-photo (matches the trimmed desktop value in patterns.css) + 200px pull-up. */
     height: 560px;
+  }
+}
+
+/* ===== 960px: homepage hero (1k5mmqq0f28 Part C) — the side-by-side layout assumed the form
+   could shrink to 300px beside the headline, but with Buck's form in the card the headline column
+   collapsed under it from ~930px down (0px wide at 640, ~100px at 768, H1 covered by the card).
+   Stack it as the phone layout already does: headline and text first, form below, capped at a
+   readable width. ===== */
+@media (max-width: 960px) {
+  .homepage-hero {
+    flex-direction: column;
+    min-height: auto;
+    gap: 32px;
+  }
+  .homepage-hero__content {
+    max-width: 100%;
+  }
+  .homepage-lead-form {
+    flex-basis: auto;
+    min-width: 0;
+    width: 100%;
+    max-width: 560px;
   }
 }
 

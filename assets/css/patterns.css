@@ -56,7 +56,7 @@
    .header-right__phone-label/svg default to white for legibility over the hero photo; once
    pinned, the header sits on its own solid white bar instead, so both switch to navy to stay
    readable against that. */
-@media (min-width: 901px) {
+@media (min-width: 1024px) {
   .site-header.is-scrolled {
     position: fixed;
     top: 0;
@@ -535,6 +535,67 @@
   flex-shrink: 0;
 }
 
+/* 1k5mmqq0f28 Part C: .site-header__inner is --content-width (1400px) wide and the pill a fixed
+   1095px, so on any desktop screen under ~1400px the header hung off both edges: the page scrolled
+   sideways and the logo / Book Now were cut off (seen at 1024 and 1280). Between the mobile nav
+   and full width, the header now fits inside the hero card (its 28px inset + 8px), the pill flexes,
+   and its gaps shrink with the viewport. The mobile nav (hamburger) now takes over below 1024px
+   instead of 900px (the three 1023/1024 media queries above): eight links, the logo and Book Now
+   don't fit on one row at a readable size under ~1000px. */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .site-header__inner {
+    width: calc(100% - 2 * (var(--hero-inset) + 8px));
+    transform: translateX(-50%);
+    gap: 16px;
+  }
+  .site-header.is-scrolled .site-header__inner {
+    transform: none;
+  }
+  .nav-pill {
+    width: auto;
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 24px;
+  }
+  .nav-pill__links {
+    gap: clamp(10px, calc((100vw - 900px) / 18), 41px);
+  }
+}
+
+/* Under 1280px there isn't room for the "Call (718) 446-1100 For The Next Event" label beside
+   eight nav links: keep the phone icon as the call link and hide the label visually only, so
+   screen readers still announce the number. Links drop to 14px, logo and pill padding shrink. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .header-right__phone-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .header-right {
+    width: auto;
+  }
+  .header-right__phone {
+    flex: 0 0 auto;
+    padding: 8px;
+  }
+  .nav-pill {
+    gap: 12px;
+    padding: 0 14px;
+  }
+  .nav-pill__links > li > a,
+  .nav-pill__trigger {
+    font-size: 14px;
+  }
+  .nav-pill__logo img {
+    height: 44px;
+  }
+}
+
 /* ===== Mobile nav (site-header.php's .mobile-header-bar / .mobile-drawer) =====
    Real user request: build a mobile nav matching biltmorehairrestoration.com's real pattern
    (screenshotted live at 390px, not guessed) — a plain light bar (not the floating pill, which
@@ -546,7 +607,7 @@
   display: none;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .site-header {
     position: fixed;
     top: 0;
@@ -752,7 +813,7 @@
   }
 }
 
-@media (min-width: 901px) {
+@media (min-width: 1024px) {
   .mobile-header-bar,
   .mobile-drawer {
     display: none !important;
