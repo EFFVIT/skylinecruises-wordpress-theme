@@ -29,9 +29,13 @@ function skyline_strip_duplicate_lead_image( $content, $featured_url ) {
 		return $content;
 	}
 
+	// Also strip "-scaled" / "-rotated": WordPress renames uploads over 2560px (or rotated
+	// ones) that way, so the featured image's full URL is "photo-scaled.jpg" while the
+	// content's sized copy is still "photo-1024x683.jpg".
 	$normalize = function ( $url ) {
 		$name = wp_basename( (string) parse_url( $url, PHP_URL_PATH ) );
-		return strtolower( preg_replace( '/-\d+x\d+(?=\.\w+$)/', '', $name ) );
+		$name = preg_replace( '/-\d+x\d+(?=\.\w+$)/', '', $name );
+		return strtolower( preg_replace( '/-(scaled|rotated)(?=\.\w+$)/', '', $name ) );
 	};
 
 	if ( $normalize( $match[1] ) !== $normalize( $featured_url ) ) {
